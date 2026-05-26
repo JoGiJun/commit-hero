@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Commit Hero 계획 검토</title>
+    <style>
+      :root {
+        --bg: #0d1220;
+        --panel: #151e30;
+        --panel-soft: #11192a;
+        --text: #f9f4dc;
+        --muted: #b8c1d4;
+        --gold: #f8d87a;
+        --mint: #89f5d2;
+        --rose: #ff8fa3;
+        --line: rgba(248, 216, 122, 0.24);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        background:
+          linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+          linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+          linear-gradient(135deg, rgba(137, 245, 210, 0.08), transparent 38%),
+          linear-gradient(315deg, rgba(248, 216, 122, 0.08), transparent 44%),
+          var(--bg);
+        background-size: 22px 22px, 22px 22px, auto, auto, auto;
+        color: var(--text);
+        font-family: Arial, Helvetica, sans-serif;
+      }
+
+      a {
+        color: inherit;
+      }
+
+      .wrap {
+        width: min(1180px, calc(100% - 40px));
+        margin: 0 auto;
+      }
+
+      header {
+        padding: 48px 0 30px;
+      }
+
+      .eyebrow {
+        margin: 0 0 10px;
+        color: var(--mint);
+        font-size: 13px;
+        font-weight: 800;
+        text-transform: uppercase;
+      }
+
+      h1 {
+        margin: 0;
+        font-size: clamp(42px, 8vw, 92px);
+        line-height: 0.94;
+        letter-spacing: 0;
+        text-shadow: 0 7px 0 rgba(0, 0, 0, 0.28);
+      }
+
+      .lead {
+        max-width: 760px;
+        margin: 18px 0 0;
+        color: var(--muted);
+        font-size: 18px;
+        line-height: 1.7;
+      }
+
+      .topline {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 12px;
+        margin: 24px 0 34px;
+      }
+
+      .metric {
+        min-height: 104px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: rgba(0, 0, 0, 0.26);
+        padding: 16px;
+      }
+
+      .metric span {
+        display: block;
+        color: var(--muted);
+        font-size: 13px;
+        font-weight: 800;
+      }
+
+      .metric strong {
+        display: block;
+        margin-top: 10px;
+        color: var(--gold);
+        font-size: 22px;
+        line-height: 1.25;
+      }
+
+      section {
+        padding: 26px 0;
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+      }
+
+      .sectionHead {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 16px;
+      }
+
+      h2 {
+        margin: 0;
+        font-size: 25px;
+      }
+
+      .time {
+        color: var(--muted);
+        font-size: 13px;
+        font-weight: 800;
+        white-space: nowrap;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 14px;
+      }
+
+      .two {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .block {
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: rgba(0, 0, 0, 0.24);
+        padding: 18px;
+      }
+
+      .block h3 {
+        margin: 0 0 12px;
+        color: var(--mint);
+        font-size: 17px;
+      }
+
+      ul,
+      ol {
+        margin: 0;
+        padding-left: 20px;
+        color: var(--muted);
+        line-height: 1.62;
+      }
+
+      li + li {
+        margin-top: 6px;
+      }
+
+      .priority {
+        display: grid;
+        gap: 10px;
+      }
+
+      .step {
+        display: grid;
+        grid-template-columns: 86px minmax(0, 1fr);
+        gap: 14px;
+        align-items: start;
+        border: 1px solid rgba(137, 245, 210, 0.2);
+        border-radius: 8px;
+        background: rgba(137, 245, 210, 0.06);
+        padding: 14px;
+      }
+
+      .step strong {
+        color: var(--gold);
+      }
+
+      .step p {
+        margin: 0;
+        color: var(--muted);
+        line-height: 1.55;
+      }
+
+      .decision {
+        border-left: 4px solid var(--rose);
+      }
+
+      .footer {
+        padding: 26px 0 54px;
+        color: var(--muted);
+        line-height: 1.7;
+      }
+
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 18px;
+      }
+
+      .button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 44px;
+        padding: 0 15px;
+        border-radius: 8px;
+        background: var(--gold);
+        color: #1b2130;
+        font-weight: 900;
+        text-decoration: none;
+        box-shadow: 0 5px 0 rgba(0, 0, 0, 0.35);
+      }
+
+      .button.secondary {
+        background: rgba(255, 255, 255, 0.08);
+        color: var(--text);
+        box-shadow: none;
+      }
+
+      @media (max-width: 860px) {
+        .topline,
+        .grid,
+        .two {
+          grid-template-columns: 1fr;
+        }
+
+        .sectionHead {
+          display: block;
+        }
+
+        .time {
+          display: block;
+          margin-top: 8px;
+        }
+      }
+
+      @media (max-width: 520px) {
+        .wrap {
+          width: min(100% - 24px, 1180px);
+        }
+
+        header {
+          padding-top: 34px;
+        }
+
+        .step {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="wrap">
+      <p class="eyebrow">5분 검토 화면</p>
+      <h1>Commit Hero 계획 검토</h1>
+      <p class="lead">
+        GitHub username 하나로 개발자의 공개 활동을 분석해 판타지 RPG 카드와 공유 페이지를 만드는
+        한국어 우선 웹서비스입니다. 이 화면은 전체 계획에서 의사결정에 필요한 핵심만 압축했습니다.
+      </p>
+      <div class="topline" aria-label="핵심 요약">
+        <div class="metric">
+          <span>제품 목표</span>
+          <strong>재미와 공유</strong>
+        </div>
+        <div class="metric">
+          <span>첫 사용자</span>
+          <strong>주니어와 현업 개발자</strong>
+        </div>
+        <div class="metric">
+          <span>MVP 결과</span>
+          <strong>RPG 카드 + 공유 링크</strong>
+        </div>
+        <div class="metric">
+          <span>배포</span>
+          <strong>Next.js + bun + Vercel</strong>
+        </div>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <section>
+        <div class="sectionHead">
+          <h2>1. MVP 핵심 범위</h2>
+          <span class="time">검토 60초</span>
+        </div>
+        <div class="grid">
+          <article class="block">
+            <h3>반드시 포함</h3>
+            <ul>
+              <li>GitHub username만 입력</li>
+              <li>public GitHub 데이터만 사용</li>
+              <li>개발자 RPG 카드 1장 생성</li>
+              <li>상세 분석 페이지와 24시간 공유 링크</li>
+              <li>PNG 다운로드</li>
+            </ul>
+          </article>
+          <article class="block">
+            <h3>경험 톤</h3>
+            <ul>
+              <li>판타지 RPG + 도트 게임</li>
+              <li>웃기지만 자랑스러운 결과</li>
+              <li>약점은 찔리지만 기분 나쁘지 않게</li>
+              <li>실제 실력 평가처럼 보이지 않게</li>
+            </ul>
+          </article>
+          <article class="block">
+            <h3>나중에 볼 기능</h3>
+            <ul>
+              <li>GitHub 로그인과 private repo 분석</li>
+              <li>랭킹, 카드 컬렉션, 친구 비교</li>
+              <li>PDF 다운로드와 README 배지</li>
+              <li>사용자 계정과 댓글</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section>
+        <div class="sectionHead">
+          <h2>2. 카드와 분석 규칙</h2>
+          <span class="time">검토 60초</span>
+        </div>
+        <div class="grid two">
+          <article class="block">
+            <h3>카드에 들어갈 정보</h3>
+            <ul>
+              <li>GitHub username, 클래스, 레벨, 희귀도</li>
+              <li>코딩력, 꾸준함, 협업력, 탐험력, 문서력, 야근력</li>
+              <li>약점, 한 줄 칭호, 생성 날짜</li>
+              <li>희귀도는 Common, Rare, Epic, Legendary</li>
+            </ul>
+          </article>
+          <article class="block">
+            <h3>분석 방향</h3>
+            <ul>
+              <li>레벨은 최근 활동 중심</li>
+              <li>클래스는 대표 언어, 활동 패턴, 커밋 시간대 기반</li>
+              <li>재생성 시 표현은 달라져도 됨</li>
+              <li>결과는 GitHub 데이터와 어느 정도 연결되어야 함</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section>
+        <div class="sectionHead">
+          <h2>3. 현재 구현 상태</h2>
+          <span class="time">검토 45초</span>
+        </div>
+        <div class="grid">
+          <article class="block">
+            <h3>완료</h3>
+            <ul>
+              <li>Next.js App Router 프로젝트 세팅</li>
+              <li>프론트 전용 mock UI</li>
+              <li>메인 생성 화면</li>
+              <li>공유 페이지와 만료 페이지 목업</li>
+            </ul>
+          </article>
+          <article class="block">
+            <h3>구조</h3>
+            <ul>
+              <li>mock 생성 로직은 `lib/commit-hero.ts`</li>
+              <li>카드와 상세 분석은 컴포넌트 분리</li>
+              <li>공유 페이지는 `/share/[id]`</li>
+              <li>빌드는 `bun run build` 통과</li>
+            </ul>
+          </article>
+          <article class="block">
+            <h3>다운로드</h3>
+            <ul>
+              <li>화면 카드 DOM 캡처 우선</li>
+              <li>실패 시 canvas fallback</li>
+              <li>일반 브라우저 검증 필요</li>
+              <li>in-app browser는 다운로드 이벤트 미지원</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section>
+        <div class="sectionHead">
+          <h2>4. 다음 마일스톤</h2>
+          <span class="time">검토 90초</span>
+        </div>
+        <div class="priority">
+          <div class="step">
+            <strong>1순위</strong>
+            <p>프론트 완성도 개선: 카드 비율, 모바일 대응, 로딩/에러/만료 상태, 공유 페이지 위계를 다듬습니다.</p>
+          </div>
+          <div class="step">
+            <strong>2순위</strong>
+            <p>GitHub 데이터 프로토타입: public 프로필과 repo 데이터를 가져와 mock 스탯을 실제 데이터 기반으로 바꿉니다.</p>
+          </div>
+          <div class="step">
+            <strong>3순위</strong>
+            <p>공유 링크 저장: 24시간 TTL 저장소를 붙이고 `/share/[id]`가 저장 결과를 읽도록 바꿉니다.</p>
+          </div>
+          <div class="step">
+            <strong>4순위</strong>
+            <p>분석 지표와 Vercel 배포: 생성, 다운로드, 공유 클릭을 기록하고 production에서 전체 흐름을 검증합니다.</p>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="sectionHead">
+          <h2>5. 결정이 필요한 것</h2>
+          <span class="time">검토 60초</span>
+        </div>
+        <div class="grid two">
+          <article class="block decision">
+            <h3>기술 결정</h3>
+            <ul>
+              <li>GitHub REST API와 GraphQL API 중 무엇부터 쓸지</li>
+              <li>저장소를 Upstash Redis, Vercel KV, Supabase, Neon 중 무엇으로 할지</li>
+              <li>PNG 파일을 저장할지, 카드 JSON만 저장할지</li>
+              <li>rate limit 발생 시 캐시 결과를 보여줄지 재시도 안내만 할지</li>
+            </ul>
+          </article>
+          <article class="block decision">
+            <h3>제품 결정</h3>
+            <ul>
+              <li>톤 선택 옵션의 정확한 종류</li>
+              <li>카드 스타일 선택 옵션의 정확한 종류</li>
+              <li>약점 문구의 허용 수위</li>
+              <li>포트폴리오 보조용 상세 분석의 진지함 수준</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="wrap footer">
+      <strong>추천 다음 작업:</strong> 프론트엔드 완성도 개선을 먼저 진행합니다. 데모가 충분히 믿을 만해진 뒤 GitHub API와 저장소를 붙이는 편이 좋습니다.
+      <div class="actions">
+        <a class="button" href="/">앱 화면 보기</a>
+        <a class="button secondary" href="/share/gaearon-demo">공유 화면 보기</a>
+      </div>
+    </footer>
+  </body>
+</html>
