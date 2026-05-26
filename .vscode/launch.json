@@ -1,0 +1,12 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Commit Hero: open in browser",
+      "type": "node-terminal",
+      "request": "launch",
+      "command": "Start-Process http://localhost:3000",
+      "preLaunchTask": "Commit Hero: ensure dev server"
+    }
+  ]
+}

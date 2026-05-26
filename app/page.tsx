@@ -5,13 +5,14 @@ import { AnalysisDetails } from "@/components/analysis-details";
 import { downloadCardPng } from "@/components/card-actions";
 import { HeroCardPreview } from "@/components/hero-card-preview";
 import {
-  buildMockCard,
+  buildGitHubCard,
   styleOptions,
   toneOptions,
   type CardStyle,
   type HeroCard,
   type Tone,
 } from "@/lib/commit-hero";
+import { fetchGitHubPublicData, GitHubLookupError } from "@/lib/github";
 
 export default function Home() {
   const [username, setUsername] = useState("");
@@ -27,7 +28,7 @@ export default function Home() {
     return `${window.location.origin}/share/${encodeURIComponent(card.id)}`;
   }, [card]);
 
-  function generateCard(event?: FormEvent<HTMLFormElement>) {
+  async function generateCard(event?: FormEvent<HTMLFormElement>) {
     event?.preventDefault();
     const cleanUsername = username.trim().replace(/^@/, "");
 
@@ -39,8 +40,17 @@ export default function Home() {
     setError("");
     setIsLoading(true);
 
-    window.setTimeout(() => {
-      setCard(buildMockCard(cleanUsername, tone, style, Date.now()));
+    window.setTimeout(async () => {
+      try {
+        const { profile, repos } = await fetchGitHubPublicData(cleanUsername);
+        setCard(buildGitHubCard(profile, repos, tone, style, Date.now()));
+      } catch (error) {
+        if (error instanceof GitHubLookupError) {
+          setError(error.message);
+        } else {
+          setError("GitHub 던전 탐험에 실패했습니다. 잠시 후 다시 시도해주세요.");
+        }
+      }
       setIsLoading(false);
     }, 720);
   }

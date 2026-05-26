@@ -1,0 +1,54 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Commit Hero: ensure dev server",
+      "type": "process",
+      "command": "powershell",
+      "args": [
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-Command",
+        "$url='http://127.0.0.1:3000'; $bun='C:\\Users\\rwns9\\.bun\\bin\\bun.exe'; $cwd='${workspaceFolder}'; try { $response = Invoke-WebRequest -UseBasicParsing $url -TimeoutSec 2; if ($response.StatusCode -eq 200) { Write-Host 'Commit Hero dev server is already running.'; exit 0 } } catch {}; Write-Host 'Starting Commit Hero dev server...'; Start-Process -WindowStyle Hidden -FilePath $bun -ArgumentList @('run','dev','--hostname','127.0.0.1','--port','3000') -WorkingDirectory $cwd; for ($i = 0; $i -lt 30; $i++) { Start-Sleep -Seconds 1; try { $response = Invoke-WebRequest -UseBasicParsing $url -TimeoutSec 2; if ($response.StatusCode -eq 200) { Write-Host 'Commit Hero dev server is ready.'; exit 0 } } catch {} }; Write-Error 'Commit Hero dev server did not become ready in time.'; exit 1"
+      ],
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      },
+      "options": {
+        "cwd": "${workspaceFolder}"
+      }
+    },
+    {
+      "label": "Commit Hero: open app",
+      "type": "process",
+      "command": "powershell",
+      "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-Command", "Start-Process http://localhost:3000"],
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "never"
+      }
+    },
+    {
+      "label": "Commit Hero: stop dev server",
+      "type": "process",
+      "command": "powershell",
+      "args": [
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-Command",
+        "Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -like '*commit-hero*next*dev*' -or $_.CommandLine -like '*bun.exe*run dev*' } | ForEach-Object { Stop-Process -Id $_.ProcessId -Force }; Write-Host 'Commit Hero dev server stopped.'"
+      ],
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      }
+    }
+  ]
+}

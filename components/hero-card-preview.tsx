@@ -17,13 +17,24 @@ export function HeroCardPreview({
         <span>{preview.generatedAt}</span>
       </div>
       <div className="avatarFrame" aria-hidden="true">
-        <div className="pixelHero">
-          <span />
-          <span />
-          <span />
-        </div>
+        {preview.avatarUrl ? (
+          <img
+            className="profileAvatar"
+            src={preview.avatarUrl}
+            alt=""
+            crossOrigin="anonymous"
+            referrerPolicy="no-referrer"
+          />
+        ) : (
+          <div className="pixelHero">
+            <span />
+            <span />
+            <span />
+          </div>
+        )}
       </div>
       <div className="cardIdentity">
+        <p className="displayName">{preview.displayName}</p>
         <p>@{preview.username}</p>
         <h2>{preview.heroClass}</h2>
         <strong>Lv. {preview.level}</strong>

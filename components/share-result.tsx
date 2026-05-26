@@ -15,7 +15,8 @@ export function ShareResult({ card }: { card: HeroCard }) {
       <section className="shareHero">
         <div className="shareIntro">
           <p className="eyebrow">Shared Commit Hero</p>
-          <h1>@{card.username}</h1>
+          <h1>{card.displayName}</h1>
+          <p className="shareUsername">@{card.username}</p>
           <div className="resultBadge">
             <span>{card.rarity}</span>
             <strong>{card.heroClass}</strong>
